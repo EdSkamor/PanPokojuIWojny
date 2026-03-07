@@ -1,0 +1,177 @@
+# CMAI Project Map
+
+Generated automatically to assist architectural overview.
+
+- **cmai/**
+    - main.py
+        - `class AgentState`
+        - `class CMAINetwork`
+            - `def __init__()`
+            - `def _build_graph()`
+            - `def _route_task()`
+            - `def _decide_next_step()`
+    - __init__.py
+    - **.pytest_cache/**
+        - **v/**
+            - **cache/**
+    - **agents/**
+        - critic_agent.py
+            - `class CriticResponse`
+        - memory_agent.py
+            - `class MemoryRequest`
+            - `class MemoryAgent`
+                - `def __init__()`
+        - orchestrator_agent.py
+            - `class OrchestratorAgent`
+                - `def __init__()`
+                - `def _log_benchmark()`
+        - research_agent.py
+            - `class ResearchResult`
+        - speaker_agent.py
+        - teacher_agent.py
+        - __init__.py
+    - **config/**
+        - __init__.py
+    - **docs/**
+    - **evaluation/**
+        - metrics.py
+            - `class MetricsEngine`
+                - `def calculate_reasoning_score()`
+                - `def calculate_knowledge_delta()`
+                - `def calculate_vram_efficiency()`
+                - `def benchmark_model()`
+        - __init__.py
+    - **logs/**
+    - **memory/**
+        - episodic_memory.py
+            - `class Message`
+                - `def __init__()`
+            - `class EpisodicMemory`
+                - `def __init__()`
+                - `def store_message()`
+                - `def get_history()`
+        - semantic_memory.py
+            - `class SemanticMemory`
+                - `def __init__()`
+                - `def close()`
+                - `def add_knowledge_node()`
+                - `def _create_knowledge_node()`
+                - `def link_concepts()`
+                - `def _link_concepts_tx()`
+                - `def prune_low_relevance_nodes()`
+        - __init__.py
+        - **vector_db/**
+            - interface.py
+                - `class VectorDBInterface`
+                    - `def __init__()`
+                    - `def upsert_document()`
+                    - `def query_similarity()`
+            - __init__.py
+    - **models/**
+        - model_registry.py
+            - `class ModelProvider`
+            - `class KimiProvider`
+                - `def __init__()`
+            - `class OllamaProvider`
+                - `def __init__()`
+            - `class ModelRegistry`
+                - `def __init__()`
+                - `def register_provider()`
+                - `def set_model_state()`
+                - `def get_model_for_state()`
+            - `def initialize_registry()`
+        - vram_manager.py
+            - `class VRAMManager`
+                - `def __new__()`
+                - `def current_model_name()`
+                - `def get_current_vram_usage()`
+                - `def unload_model()`
+                - `def load_model()`
+                - `def prefetch_unload()`
+        - __init__.py
+    - **pipelines/**
+        - ingestion_pipeline.py
+            - `class IngestionPipeline`
+                - `def __init__()`
+        - training_pipeline.py
+            - `class OnlineKMeansClustering`
+                - `def __init__()`
+                - `def partial_fit()`
+                - `def predict()`
+            - `class SGDWeightOptimizer`
+                - `def __init__()`
+                - `def update()`
+            - `class QLearningOrchestrator`
+                - `def __init__()`
+                - `def select_action()`
+                - `def update()`
+                - `def _numba_update()`
+            - `class LinearKnowledgeRegressor`
+                - `def __init__()`
+                - `def fit()`
+            - `class BayesianConfidence`
+                - `def __init__()`
+                - `def estimate_confidence()`
+            - `class MCTSRasoner`
+                - `def search()`
+            - `class ContrastiveLearner`
+                - `def refine()`
+            - `class SelfSupervisedLabeler`
+                - `def label_document()`
+            - `class SemanticGNN`
+                - `def navigate()`
+            - `class LocalTransformerBlock`
+                - `def attend()`
+        - update_cycle.py
+            - `class UpdateCycle`
+                - `def __init__()`
+                - `def analyze_logs()`
+                - `def generate_proposal()`
+                - `def check_evolution_trigger()`
+            - `def apply_evolution()`
+        - __init__.py
+    - **research/**
+        - __init__.py
+    - **scripts/**
+        - diagnostic_audit.py
+        - generate_project_map.py
+            - `def generate_map()`
+        - profile_system.py
+        - run_system.py
+        - stress_test.py
+        - __init__.py
+    - **tests/**
+        - test_memory.py
+            - `def memory_agent()`
+        - test_models.py
+            - `def cleanup_vram()`
+            - `def test_vram_manager_singleton()`
+            - `def test_strict_unload_protocol()`
+            - `def test_sequential_loading_triggers_unload()`
+            - `def test_vram_telemetry_no_cuda()`
+        - test_step8.py
+            - `def test_decagon_algorithms()`
+        - test_step9.py
+            - `def simulate_failures()`
+        - __init__.py
+    - **user/**
+        - profile.py
+            - `class UserStats`
+            - `class UserInventory`
+            - `class UserQuests`
+            - `class UserProfile`
+                - `def level_up()`
+                - `def master_concept()`
+        - __init__.py
+    - **utils/**
+        - backoff.py
+            - `def exponential_backoff()`
+        - event_bus.py
+            - `class EventBus`
+                - `def __new__()`
+                - `def subscribe()`
+                - `def on()`
+                - `def emit()`
+        - event_handlers.py
+            - `def setup_event_handlers()`
+        - __init__.py

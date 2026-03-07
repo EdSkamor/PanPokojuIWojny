@@ -1,0 +1,56 @@
+# Environments
+.venv/
+venv/
+ENV/
+env.bak
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# VectorDB & Databases
+chroma_db/
+vector_db/
+mlruns/
+*.db
+*.sqlite
+*.sqlite3
+mlflow.db
+
+# Logs & Docs
+logs/
+*.log
+docs/crucible_results.md
+cmai/evaluation/benchmark_results.json
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project Specific
+tmp/
+.temp/
